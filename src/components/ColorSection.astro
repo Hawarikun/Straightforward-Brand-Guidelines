@@ -1,0 +1,99 @@
+---
+import {
+	COLOR_INTRO_PARAGRAPHS,
+	GRADIENTS,
+	PRIMARY_SWATCHES,
+	SECONDARY_SWATCHES_ROW1,
+	SECONDARY_SWATCHES_ROW2,
+} from '../data/brand';
+---
+
+<section id="color" class="section-frame color-section">
+	<div class="two-col-header">
+		<div class="two-col-left">
+			<h2 class="section-title">
+				<span class="section-num">04</span>{'  Color'}
+			</h2>
+		</div>
+		<div class="two-col-right section-body color-intro-body">
+			{COLOR_INTRO_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+		</div>
+	</div>
+
+	<div class="color-palettes">
+		<div class="palette-group palette-group--primary">
+			<h3 class="section-heading-sm">Primary Palette</h3>
+			<div class="swatch-grid">
+				{
+					PRIMARY_SWATCHES.map((swatch) => (
+						<div class="swatch-card">
+							<div
+								aria-label={swatch.ariaLabel}
+								class={`swatch-circle ${swatch.bordered ? 'swatch-circle--bordered' : ''}`}
+								style={`background-color: ${swatch.fillToken};`}
+							/>
+							<div class="swatch-meta">
+								<p class="caption-text">{swatch.name}</p>
+								<p class="caption-text">{swatch.hexLabel}</p>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="palette-group">
+			<h3 class="section-heading-sm">Secondary Palette</h3>
+			<div class="swatch-grid">
+				{
+					SECONDARY_SWATCHES_ROW1.map((swatch) => (
+						<div class="swatch-card">
+							<div
+								aria-label={swatch.ariaLabel}
+								class="swatch-circle"
+								style={`background-color: ${swatch.fillToken};`}
+							/>
+							<div class="swatch-meta">
+								<p class="caption-text">{swatch.name}</p>
+								<p class="caption-text">{swatch.hexLabel}</p>
+							</div>
+						</div>
+					))
+				}
+			</div>
+			<div class="swatch-grid">
+				{
+					SECONDARY_SWATCHES_ROW2.map((swatch) => (
+						<div class="swatch-card">
+							<div
+								aria-label={swatch.ariaLabel}
+								class="swatch-circle"
+								style={`background-color: ${swatch.fillToken};`}
+							/>
+							<div class="swatch-meta">
+								<p class="caption-text">{swatch.name}</p>
+								<p class="caption-text">{swatch.hexLabel}</p>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="gradient-palette">
+			<h3 class="section-heading-sm">Gradient Palette</h3>
+			<div class="gradient-grid">
+				{
+					GRADIENTS.map((gradient) => (
+						<div class="gradient-card">
+							<div class="gradient-img-wrap">
+								<img src={gradient.src} alt={gradient.alt} />
+							</div>
+							<p class="caption-text">{gradient.label}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>

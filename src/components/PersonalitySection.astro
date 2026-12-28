@@ -1,0 +1,62 @@
+---
+import {
+	ASSETS,
+	PERSONALITY_INTRO,
+	SAMPLE_COPY,
+	TONE_ROWS,
+} from '../data/brand';
+---
+
+<section
+	id="personality"
+	aria-label="Section 2 out of 6"
+	class="section-frame personality-section"
+>
+	<div class="two-col-header two-col-header--pb">
+		<div class="two-col-left">
+			<h2 class="section-title">
+				<span class="section-num">02</span>{'  Personality'}
+			</h2>
+		</div>
+		<div class="two-col-right section-body">
+			<p>{PERSONALITY_INTRO}</p>
+		</div>
+	</div>
+
+	<div class="personality-banner">
+		<img
+			src={ASSETS.personalityBanner}
+			alt="'precise, trustworthy, approachable, reliable'"
+		/>
+	</div>
+
+	<div class="tone-voice-block">
+		<div class="two-col-left">
+			<h3 class="section-heading-sm">Tone &amp; Voice</h3>
+		</div>
+		<div class="two-col-right tone-examples">
+			{
+				TONE_ROWS.map((row) => (
+					<div class="tone-row">
+						<p class="copy-bold-title">{row.title}</p>
+						<p class="section-body">{row.body}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+
+	<div class="sample-copy-block">
+		<h3 class="section-heading-sm">Sample Copy</h3>
+		<div class="samples-grid">
+			{
+				SAMPLE_COPY.map((item) => (
+					<div class="sample-card">
+						<p class="copy-bold-title">{item.title}</p>
+						<p class="section-body">{item.body}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

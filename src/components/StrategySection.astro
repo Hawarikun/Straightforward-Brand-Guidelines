@@ -1,0 +1,31 @@
+---
+import {
+	ASSETS,
+	STRATEGY_CLOSING_PARAGRAPHS,
+	STRATEGY_LEAD_PARAGRAPHS,
+} from '../data/brand';
+---
+
+<section id="brand-strategy" class="section-frame">
+	<div class="strategy-grid">
+		<div class="strategy-title-col">
+			<h2 class="section-title strategy-title">
+				<span class="section-num">01</span>{'  Brand Strategy'}
+			</h2>
+		</div>
+
+		<div class="strategy-content-col">
+			<div class="section-body">
+				{STRATEGY_LEAD_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+
+			<div class="strategy-image-wrap">
+				<img src={ASSETS.strategyIpad} alt="Person with iPad" />
+			</div>
+
+			<div class="section-body">
+				{STRATEGY_CLOSING_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+		</div>
+	</div>
+</section>

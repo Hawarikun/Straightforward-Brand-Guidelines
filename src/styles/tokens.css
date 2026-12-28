@@ -1,0 +1,32 @@
+:root {
+	/* Colors */
+	--color-bg: #ffffff;
+	--color-text-primary: #000000;
+	--color-text-secondary: #575757;
+	--color-text-muted: #b1b1b1;
+	--color-accent: #f45f00;
+	--color-divider: rgba(0, 0, 0, 0.1);
+
+	/* Swatch Tokens */
+	--color-swatch-orange: #fa9819;
+	--color-swatch-blue-tint: #b6c9cf;
+	--color-swatch-white: #ffffff;
+	--color-swatch-baby-blue: #c6ebf7;
+	--color-swatch-navy: #1e3d59;
+	--color-swatch-blue: #48749e;
+	--color-swatch-sky-blue: #deeefe;
+	--color-swatch-off-blue: #e8ebef;
+	--color-swatch-deep-orange: #f45f00;
+	--color-swatch-black: #040404;
+	--color-swatch-dark-grey: #a3a3a3;
+	--color-swatch-grey: #e5e5e5;
+
+	/* Typography */
+	--font-sans: 'Rethink Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+	--font-serif: 'Hedvig Letters Serif', Georgia, serif;
+
+	/* Layout */
+	--sidebar-width: 250px;
+	--tablet-nav-height: 88px;
+	--mobile-nav-height: 48px;
+}

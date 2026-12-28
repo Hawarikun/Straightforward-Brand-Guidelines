@@ -1,16 +1,31 @@
 ---
+import '../styles/sections.css';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import Hero from '../components/Hero.astro';
+import IntroSection from '../components/IntroSection.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import StrategySection from '../components/StrategySection.astro';
+import PersonalitySection from '../components/PersonalitySection.astro';
+import LogoSection from '../components/LogoSection.astro';
+import ColorSection from '../components/ColorSection.astro';
+import TypographySection from '../components/TypographySection.astro';
+import ArtDirectionSection from '../components/ArtDirectionSection.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Brand Guidelines — Redo">
+	<Navigation />
+	<main class="main-column">
+		<Hero />
+		<IntroSection />
+		<TableOfContents />
+		<StrategySection />
+		<PersonalitySection />
+		<LogoSection />
+		<ColorSection />
+		<TypographySection />
+		<ArtDirectionSection />
+		<Footer />
+	</main>
+</Layout>

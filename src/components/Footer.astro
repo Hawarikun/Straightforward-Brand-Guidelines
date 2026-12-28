@@ -1,0 +1,49 @@
+---
+import { ASSETS, EXTERNAL_LINKS } from '../data/brand';
+---
+
+<footer class="site-footer">
+	<div class="footer-top">
+		<div aria-label="Redo company logo">
+			<img
+				src={ASSETS.logoFooterDesktop}
+				alt="Redo company logo"
+				width="349.12"
+				height="80.999"
+				class="footer-logo-desktop"
+			/>
+			<img
+				src={ASSETS.logoFooterMobile}
+				alt="Redo company logo"
+				width="270"
+				height="63.186"
+				class="footer-logo-mobile"
+			/>
+		</div>
+
+		<div class="footer-links">
+			{
+				EXTERNAL_LINKS.map((link) => (
+					<a
+						href={link.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="footer-link"
+					>
+						{link.label}
+					</a>
+				))
+			}
+			<a href="#top" class="footer-top-link">Back to the top</a>
+		</div>
+	</div>
+
+	<div class="footer-legal-bar">
+		<div class="footer-legal-group">
+			<span class="footer-legal-brand">© Redo</span>
+			<span>Legal</span>
+			<span>Privacy</span>
+		</div>
+		<span>All Rights Reserved</span>
+	</div>
+</footer>
