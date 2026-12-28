@@ -1,0 +1,34 @@
+---
+import { ART_DIRECTION_INTRO, ART_DIRECTION_ITEMS } from '../data/brand';
+---
+
+<section id="art-direction" class="section-frame art-section">
+	<div class="two-col-header art-header">
+		<div class="two-col-left">
+			<h2 class="section-title">
+				<span class="section-num">06</span>{'  Art Direction'}
+			</h2>
+		</div>
+		<div class="two-col-right section-body">
+			<p>{ART_DIRECTION_INTRO}</p>
+		</div>
+	</div>
+
+	<div class="art-grid-wrap">
+		<div class="art-grid">
+			{
+				ART_DIRECTION_ITEMS.map((item) => (
+					<article class="art-card">
+						<div class="art-img-box">
+							<img src={item.src} alt={item.alt} class={item.cropClass} />
+						</div>
+						<div class="art-caption">
+							<p class="art-caption-title">{item.title}</p>
+							<p class="art-caption-body">{item.body}</p>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>

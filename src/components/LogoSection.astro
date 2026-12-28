@@ -1,0 +1,75 @@
+---
+import {
+	ASSETS,
+	INCORRECT_USAGE,
+	LOGO_INTRO_PARAGRAPHS,
+} from '../data/brand';
+---
+
+<section id="logo" class="section-frame logo-section">
+	<div class="two-col-header">
+		<div class="two-col-left">
+			<h2 class="section-title">
+				<span class="section-num">03</span>{'  Logo'}
+			</h2>
+		</div>
+		<div class="two-col-right section-body">
+			{LOGO_INTRO_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+		</div>
+	</div>
+
+	<div class="logo-diagrams">
+		<div class="logo-diagram-block logo-diagram-block--first">
+			<h3 class="section-heading-sm">Primary Lockup</h3>
+			<div class="logo-img-primary">
+				<img src={ASSETS.logoPrimaryLockup} alt="Image of primary brand logo" />
+			</div>
+		</div>
+
+		<div class="logo-diagram-block">
+			<h3 class="section-heading-sm">Clearspace</h3>
+			<div class="logo-img-464">
+				<img src={ASSETS.logoClearspace} alt="Image of brand logo in clearspace" />
+			</div>
+		</div>
+
+		<div class="logo-diagram-block">
+			<h3 class="section-heading-sm">Secondary Lockups</h3>
+			<div class="logo-img-wide">
+				<img src={ASSETS.logoSecondaryLockups} alt="Image of secondary brand logo" />
+			</div>
+		</div>
+
+		<div class="logo-diagram-block">
+			<h3 class="section-heading-sm">Incorrect Usage</h3>
+			<div class="incorrect-grid">
+				{
+					INCORRECT_USAGE.map((item) => (
+						<div class="incorrect-card">
+							<div class="logo-img-464">
+								<img src={item.src} alt={item.alt} />
+							</div>
+							<div class="incorrect-label-row">
+								<img
+									src={ASSETS.incorrectIcon}
+									alt=""
+									width="16"
+									height="16"
+									class="incorrect-icon"
+								/>
+								<p class="caption-text">{item.label}</p>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="logo-diagram-block">
+			<h3 class="section-heading-sm">Partnerships</h3>
+			<div class="logo-img-464">
+				<img src={ASSETS.logoPartnerships} alt="Image of partnership logos" />
+			</div>
+		</div>
+	</div>
+</section>

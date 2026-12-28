@@ -1,0 +1,14 @@
+---
+import { INTRO_PARAGRAPHS } from '../data/brand';
+---
+
+<section class="section-frame intro-section">
+	<div class="intro-grid">
+		<div class="intro-title-col">
+			<h1 class="section-title">Brand Guidelines</h1>
+		</div>
+		<div class="intro-copy-col section-body">
+			{INTRO_PARAGRAPHS.map((paragraph) => <p>{paragraph}</p>)}
+		</div>
+	</div>
+</section>

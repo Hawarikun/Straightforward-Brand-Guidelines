@@ -1,0 +1,159 @@
+---
+import '../styles/navigation.css';
+import { ASSETS, EXTERNAL_LINKS, NAV_ITEMS } from '../data/brand';
+---
+
+<aside class="nav-desktop" aria-label="Primary navigation">
+	<div class="nav-desktop-logo">
+		<a href="#top" aria-label="Redo company logo">
+			<img
+				src={ASSETS.logoNav}
+				alt="Redo company logo"
+				width="51.006"
+				height="11.832"
+				class="nav-logo-img"
+			/>
+		</a>
+	</div>
+
+	<nav aria-label="Brand guideline sections">
+		<ul class="nav-desktop-list">
+			{
+				NAV_ITEMS.map((item) => (
+					<li>
+						<a href={`#${item.id}`} class="nav-link">
+							<span class="nav-label">{item.label}</span>
+							<span class="nav-num">{item.num}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</nav>
+
+	<div class="nav-desktop-external">
+		{
+			EXTERNAL_LINKS.map((link) => (
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="nav-external-link"
+				>
+					{link.label}
+				</a>
+			))
+		}
+	</div>
+</aside>
+
+<header class="nav-tablet">
+	<div class="nav-tablet-top">
+		<a href="#top" aria-label="Redo company logo">
+			<img
+				src={ASSETS.logoNav}
+				alt="Redo company logo"
+				width="51.006"
+				height="11.832"
+				class="nav-logo-img"
+			/>
+		</a>
+		<div class="nav-tablet-external">
+			{
+				EXTERNAL_LINKS.map((link) => (
+					<a
+						href={link.href}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="nav-tablet-external-link"
+					>
+						{link.label}
+					</a>
+				))
+			}
+		</div>
+	</div>
+
+	<nav aria-label="Brand guideline sections" class="nav-tablet-links">
+		{
+			NAV_ITEMS.map((item) => (
+				<a href={`#${item.id}`} class="nav-link">
+					<span class="nav-label">{item.label}</span>
+					<span class="nav-num">{item.num}</span>
+				</a>
+			))
+		}
+	</nav>
+</header>
+
+<nav class="nav-mobile" aria-label="Mobile navigation">
+	<div class="nav-mobile-header" data-mobile-header>
+		<a href="#top" aria-label="Redo company logo">
+			<img
+				src={ASSETS.logoNav}
+				alt="Redo company logo"
+				width="51.006"
+				height="11.832"
+				class="nav-logo-img"
+			/>
+		</a>
+		<button
+			type="button"
+			class="nav-mobile-toggle"
+			aria-expanded="false"
+			aria-controls="mobile-nav-drawer"
+			data-mobile-toggle
+		>
+			Menu
+		</button>
+	</div>
+
+	<div id="mobile-nav-drawer" class="nav-mobile-drawer" hidden data-mobile-drawer>
+		{
+			NAV_ITEMS.map((item) => (
+				<a href={`#${item.id}`} class="nav-link nav-mobile-link">
+					<span class="nav-label">{item.label}</span>
+					<span class="nav-num">{item.num}</span>
+				</a>
+			))
+		}
+		<div class="nav-mobile-divider" aria-hidden="true"></div>
+		{
+			EXTERNAL_LINKS.map((link) => (
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="nav-external-link"
+				>
+					{link.mobileLabel}
+				</a>
+			))
+		}
+		<div class="nav-mobile-divider" aria-hidden="true"></div>
+	</div>
+</nav>
+
+<script>
+	const toggleBtn = document.querySelector('[data-mobile-toggle]') as HTMLButtonElement | null;
+	const drawer = document.querySelector('[data-mobile-drawer]') as HTMLElement | null;
+	const header = document.querySelector('[data-mobile-header]') as HTMLElement | null;
+	const mobileLinks = document.querySelectorAll('.nav-mobile-link');
+
+	function setDrawerOpen(open: boolean) {
+		if (!toggleBtn || !drawer || !header) return;
+		drawer.hidden = !open;
+		toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		toggleBtn.textContent = open ? 'Close' : 'Menu';
+		header.classList.toggle('is-open', open);
+	}
+
+	toggleBtn?.addEventListener('click', () => {
+		const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+		setDrawerOpen(!isExpanded);
+	});
+
+	mobileLinks.forEach((link) => {
+		link.addEventListener('click', () => setDrawerOpen(false));
+	});
+</script>

@@ -1,0 +1,21 @@
+---
+import { NAV_ITEMS } from '../data/brand';
+---
+
+<section class="section-frame toc-section" aria-label="Table of contents">
+	<div class="toc-heading-col">
+		<h2 class="toc-title">Contents</h2>
+	</div>
+	<ol class="toc-list">
+		{
+			NAV_ITEMS.map((item) => (
+				<li>
+					<a href={`#${item.id}`} class="toc-item-link">
+						<span class="toc-num">{item.num}</span>
+						<span>{` ${item.label}`}</span>
+					</a>
+				</li>
+			))
+		}
+	</ol>
+</section>
